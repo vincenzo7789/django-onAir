@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeroviajes - Tu Agencia de Viajes</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(to right, #003366, #0066cc);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 5px solid #004080;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Sección de bienvenida */
+        .hero {
+            background-color: white;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            color: #003366;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #004080;
+        }
+        
+        /* Sección de destinos */
+        .destinations {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #0066cc;
+            margin: 10px auto;
+        }
+        
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .destination-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .destination-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .destination-info {
+            padding: 20px;
+        }
+        
+        .destination-info h3 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+        
+        .destination-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 1.2rem;
+        }
+        
+        /* Sección de servicios */
+        .services {
+            background-color: white;
+            padding: 60px 0;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+        
+        .service-item h3 {
+            color: #003366;
+            margin-bottom: 15px;
+        }
+        
+        /* Sección de ofertas */
+        .offers {
+            margin-bottom: 60px;
+        }
+        
+        .offer-banner {
+            background: linear-gradient(to right, #003366, #0066cc);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .offer-banner h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .offer-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #004080;
+            padding-top: 20px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="logo">AEROVIAJES</div>
+            <div class="tagline">Descubre el mundo con nosotros</div>
+        </div>
+    </header>
+    
+    <!-- Sección de bienvenida -->
+    <section class="hero">
+        <div class="container">
+            <h2>Tu próxima aventura comienza aquí</h2>
+            <p>En Aeroviajes te ofrecemos los mejores destinos y experiencias únicas alrededor del mundo. Con más de 20 años de experiencia, somos tu compañero de confianza para descubrir nuevos horizontes.</p>
+            <a href="#" class="cta-button">Descubre nuestras ofertas</a>
+        </div>
+    </section>
+    
+    <!-- Sección de destinos populares -->
+    <section class="destinations">
+        <div class="container">
+            <h2 class="section-title">Destinos Populares</h2>
+            <div class="destination-grid">
+                <!-- Destino 1 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="París, Francia" class="destination-img">
+                    <div class="destination-info">
+                        <h3>París, Francia</h3>
+                        <p>La ciudad del amor te espera con su encanto único, la Torre Eiffel y exquisita gastronomía.</p>
+                        <div class="price">Desde $899</div>
+                    </div>
+                </div>
+                
+                <!-- Destino 2 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Tokio, Japón" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Tokio, Japón</h3>
+                        <p>Descubre la perfecta mezcla entre tradición y modernidad en la capital japonesa.</p>
+                        <div class="price">Desde $1,299</div>
+                    </div>
+                </div>
+                
+                <!-- Destino 3 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Nueva York, USA" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Nueva York, USA</h3>
+                        <p>La ciudad que nunca duerme te espera con sus rascacielos, Broadway y Central Park.</p>
+                        <div class="price">Desde $799</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de servicios -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">✈️</div>
+                    <h3>Vuelos Internacionales</h3>
+                    <p>Las mejores tarifas en vuelos a destinos alrededor del mundo.</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">🏨</div>
+                    <h3>Hoteles y Alojamiento</h3>
+                    <p>Reserva los mejores hoteles con descuentos exclusivos.</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">🚗</div>
+                    <h3>Alquiler de Vehículos</h3>
+                    <p>Movilidad en tu destino con nuestras opciones de alquiler.</p>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">🏝️</div>
+                    <h3>Paquetes Todo Incluido</h3>
+                    <p>Disfruta de vacaciones sin preocupaciones con nuestros paquetes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de ofertas especiales -->
+    <section class="offers">
+        <div class="container">
+            <h2 class="section-title">Ofertas Especiales</h2>
+            
+            <div class="offer-banner">
+                <h3>¡Verano 2023! Hasta 40% de descuento</h3>
+                <p>Reserva antes del 30 de junio y obtén descuentos exclusivos en destinos de playa en el Caribe y Europa.</p>
+                <a href="#" class="cta-button">Ver Ofertas</a>
+            </div>
+            
+            <div class="destination-grid">
+                <!-- Oferta 1 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bali, Indonesia" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Paraíso tropical con playas espectaculares y cultura fascinante.</p>
+                        <div class="price"><s>$1,499</s> $999</div>
+                    </div>
+                </div>
+                
+                <!-- Oferta 2 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cancún, México" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Cancún, México</h3>
+                        <p>Aguas turquesas, playas de arena blanca y ruinas mayas.</p>
+                        <div class="price"><s>$849</s> $599</div>
+                    </div>
+                </div>
+                
+                <!-- Oferta 3 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Santorini, Grecia" class="destination-img">
+                    <div class="destination-info">
+                        <h3>Santorini, Grecia</h3>
+                        <p>Paisajes únicos, atardeceres inolvidables y gastronomía mediterránea.</p>
+                        <div class="price"><s>$1,199</s> $899</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📞 +1 (800) 555-1234</p>
+                    <p>✉️ info@aeroviajes.com</p>
+                    <p>📍 Calle Viajera 123, Ciudad</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#">Destinos</a>
+                    <a href="#">Ofertas</a>
+                    <a href="#">Servicios</a>
+                    <a href="#">Sobre Nosotros</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Suscríbete</h3>
+                    <p>Recibe nuestras mejores ofertas y promociones directamente en tu correo.</p>
+                    <form>
+                        <input type="email" placeholder="Tu correo electrónico" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 4px; border: none;">
+                        <button type="submit" style="background-color: #0066cc; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Aeroviajes. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
