@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Navbar - SkyTravel</title>
     <style>
+        /* Tus estilos CSS existentes */
         * {
             margin: 0;
             padding: 0;
@@ -83,7 +84,6 @@
             font-weight: bold;
         }
         
-        /* Indicador de página activa */
         .nav-links a.active::after {
             content: '';
             position: absolute;
@@ -95,7 +95,6 @@
             border-radius: 2px;
         }
         
-        /* Efectos responsivos */
         @media (max-width: 600px) {
             .navbar {
                 flex-direction: column;
@@ -117,7 +116,6 @@
             }
         }
         
-        /* Estilos para el contenido de ejemplo */
         .content {
             max-width: 800px;
             margin: 40px auto;
@@ -128,7 +126,7 @@
         }
         
         .content h1 {
-            color: #004499;
+            color: #013b82;
             margin-bottom: 20px;
             text-align: center;
         }
@@ -139,7 +137,6 @@
             margin-bottom: 15px;
         }
     </style>
-    <!-- Iconos de Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -153,21 +150,38 @@
         
         <ul class="nav-links">
             <li>
-                <a href="#" class="active">
+                <a href="{% url 'home' %}">
                     <i class="fas fa-home"></i>
                     Inicio
                 </a>
             </li>
             <li>
-                <a href="#">
+                <a href="{% url 'tarifa' %}">
                     <i class="fas fa-tags"></i>
                     Tarifas
                 </a>
             </li>
         </ul>
     </nav>
-    </div>
+
     {% block content %}
-    {% enblock %}
+    {% endblock %}
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            
+            const linkPath = new URL(link.href, window.location.origin).pathname;
+            
+            if (linkPath === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    });
+    </script>
 </body>
 </html>
