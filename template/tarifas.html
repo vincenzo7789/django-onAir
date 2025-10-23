@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyTravel - Tarifas y Destinos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0066cc, #004499);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.2);
+        }
+        
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .logo span {
+            color: #cce0ff;
+        }
+        
+        .slogan {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #e6f0ff;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #004499;
+            margin-bottom: 40px;
+            font-size: 36px;
+        }
+        
+        h2 {
+            color: #004499;
+            margin: 30px 0 20px;
+            text-align: center;
+            font-size: 28px;
+        }
+        
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #555;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .destinos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .tarjeta-destino {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.1);
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            border-left: 5px solid #0066cc;
+        }
+        
+        .tarjeta-destino:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 100, 0.15);
+        }
+        
+        .tarjeta-destino h3 {
+            color: #004499;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .pais {
+            font-size: 18px;
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .ciudades {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .precio-desde {
+            font-size: 24px;
+            color: #004499;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .detalles {
+            list-style: none;
+            margin-top: 15px;
+            text-align: left;
+        }
+        
+        .detalles li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .detalles li:before {
+            content: "•";
+            color: #0066cc;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .tarifas-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .tarjeta-tarifa {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.1);
+            width: 300px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .tarjeta-tarifa:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 100, 0.15);
+        }
+        
+        .tarjeta-tarifa h3 {
+            color: #004499;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .precio {
+            font-size: 32px;
+            color: #0066cc;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .periodo {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .caracteristicas {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .caracteristicas li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .caracteristicas li:before {
+            content: "✓";
+            color: #0066cc;
+            position: absolute;
+            left: 0;
+        }
+        
+        .btn-reservar {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn-reservar:hover {
+            background-color: #004499;
+        }
+        
+        .destacado {
+            border: 2px solid #0066cc;
+            position: relative;
+        }
+        
+        .etiqueta-destacado {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0066cc;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .info-adicional {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .info-adicional h2 {
+            color: #004499;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .preguntas-frecuentes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .pregunta h4 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .pregunta p {
+            color: #555;
+        }
+        
+        .contacto {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.1);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .contacto h2 {
+            color: #004499;
+            margin-bottom: 20px;
+        }
+        
+        .contacto p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .btn-contacto {
+            display: inline-block;
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-contacto:hover {
+            background-color: #004499;
+        }
+        
+        footer {
+            background-color: #004499;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #cce0ff;
+            margin-bottom: 8px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .derechos {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #3366aa;
+            font-size: 14px;
+            color: #cce0ff;
+        }
+        
+        @media (max-width: 768px) {
+            .destinos-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .preguntas-frecuentes {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Sky<span>Travel</span></div>
+            <p class="slogan">Explora el mundo con nuestras tarifas exclusivas</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Destinos y Tarifas Disponibles</h1>
+        
+        <div class="intro">
+            <p>Descubre nuestros vuelos disponibles a destinos increíbles alrededor del mundo. Ofrecemos tarifas competitivas y opciones flexibles para adaptarnos a tus necesidades de viaje.</p>
+        </div>
+        
+        <h2>Nuestros Destinos</h2>
+        
+        <div class="destinos-container">
+            <div class="tarjeta-destino">
+                <h3>Europa</h3>
+                <div class="pais">España, Francia, Italia, Alemania</div>
+                <div class="ciudades">Madrid, París, Roma, Berlín y más</div>
+                <div class="precio-desde">Desde $599</div>
+                <ul class="detalles">
+                    <li>Vuelos directos y con escalas</li>
+                    <li>Disponible todo el año</li>
+                    <li>Ofertas especiales en temporada baja</li>
+                    <li>Tarifas flexibles para grupos</li>
+                </ul>
+            </div>
+            
+            <div class="tarjeta-destino">
+                <h3>América del Norte</h3>
+                <div class="pais">Estados Unidos, Canadá, México</div>
+                <div class="ciudades">Nueva York, Toronto, Ciudad de México</div>
+                <div class="precio-desde">Desde $449</div>
+                <ul class="detalles">
+                    <li>Vuelos diarios disponibles</li>
+                    <li>Opciones de primera clase y económica</li>
+                    <li>Tarifas promocionales por temporada</li>
+                    <li>Escalas en ciudades principales</li>
+                </ul>
+            </div>
+            
+            <div class="tarjeta-destino">
+                <h3>América del Sur</h3>
+                <div class="pais">Brasil, Argentina, Chile, Perú</div>
+                <div class="ciudades">Río de Janeiro, Buenos Aires, Santiago</div>
+                <div class="precio-desde">Desde $699</div>
+                <ul class="detalles">
+                    <li>Vuelos directos a destinos principales</li>
+                    <li>Ofertas especiales en verano</li>
+                    <li>Paquetes turísticos disponibles</li>
+                    <li>Tarifas familiares con descuento</li>
+                </ul>
+            </div>
+            
+            <div class="tarjeta-destino">
+                <h3>Asia</h3>
+                <div class="pais">Japón, China, Tailandia, Corea del Sur</div>
+                <div class="ciudades">Tokio, Beijing, Bangkok, Seúl</div>
+                <div class="precio-desde">Desde $899</div>
+                <ul class="detalles">
+                    <li>Vuelos de larga distancia con comodidades</li>
+                    <li>Escalas en hubs internacionales</li>
+                    <li>Ofertas de temporada limitadas</li>
+                    <li>Servicios premium incluidos</li>
+                </ul>
+            </div>
+            
+            <div class="tarjeta-destino">
+                <h3>Oceanía</h3>
+                <div class="pais">Australia, Nueva Zelanda</div>
+                <div class="ciudades">Sídney, Melbourne, Auckland</div>
+                <div class="precio-desde">Desde $1199</div>
+                <ul class="detalles">
+                    <li>Vuelos directos desde ciudades principales</li>
+                    <li>Opciones de escala en Asia</li>
+                    <li>Tarifas especiales para estudiantes</li>
+                    <li>Paquetes de larga estancia</li>
+                </ul>
+            </div>
+            
+            <div class="tarjeta-destino">
+                <h3>África</h3>
+                <div class="pais">Sudáfrica, Egipto, Marruecos, Kenia</div>
+                <div class="ciudades">Ciudad del Cabo, El Cairo, Marrakech, Nairobi</div>
+                <div class="precio-desde">Desde $799</div>
+                <ul class="detalles">
+                    <li>Vuelos con escalas en Europa o Medio Oriente</li>
+                    <li>Ofertas de safari incluidas</li>
+                    <li>Tarifas especiales para grupos de aventura</li>
+                    <li>Asistencia multilingüe incluida</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2>Nuestras Tarifas</h2>
+        
+        <div class="tarifas-container">
+            <div class="tarjeta-tarifa">
+                <h3>Económica</h3>
+                <div class="precio">$299</div>
+                <div class="periodo">por persona / ida y vuelta</div>
+                <ul class="caracteristicas">
+                    <li>Asiento estándar</li>
+                    <li>Equipaje de mano (8kg)</li>
+                    <li>Selección de asiento básica</li>
+                    <li>Comida y bebidas a bordo (pago adicional)</li>
+                    <li>Cambios con cargo adicional</li>
+                </ul>
+                <a href="#" class="btn-reservar">Reservar Ahora</a>
+            </div>
+            
+            <div class="tarjeta-tarifa destacado">
+                <div class="etiqueta-destacado">Más Popular</div>
+                <h3>Premium</h3>
+                <div class="precio">$499</div>
+                <div class="periodo">por persona / ida y vuelta</div>
+                <ul class="caracteristicas">
+                    <li>Asiento con más espacio para piernas</li>
+                    <li>Equipaje de mano (10kg)</li>
+                    <li>Equipaje facturado (23kg)</li>
+                    <li>Selección de asiento preferente</li>
+                    <li>Comida y bebidas incluidas</li>
+                    <li>Cambios flexibles</li>
+                    <li>Acceso prioritario al embarque</li>
+                </ul>
+                <a href="#" class="btn-reservar">Reservar Ahora</a>
+            </div>
+            
+            <div class="tarjeta-tarifa">
+                <h3>Ejecutiva</h3>
+                <div class="precio">$799</div>
+                <div class="periodo">por persona / ida y vuelta</div>
+                <ul class="caracteristicas">
+                    <li>Asiento reclinable premium</li>
+                    <li>Equipaje de mano (12kg)</li>
+                    <li>Equipaje facturado (2x32kg)</li>
+                    <li>Selección de asiento premium</li>
+                    <li>Comida gourmet y bebidas premium</li>
+                    <li>Cambios sin cargo</li>
+                    <li>Acceso a sala VIP</li>
+                    <li>Asistencia personalizada</li>
+                    <li>Prioridad en todo el proceso</li>
+                </ul>
+                <a href="#" class="btn-reservar">Reservar Ahora</a>
+            </div>
+        </div>
+        
+        <div class="info-adicional">
+            <h2>Preguntas Frecuentes</h2>
+            <div class="preguntas-frecuentes">
+                <div class="pregunta">
+                    <h4>¿Qué incluye el precio?</h4>
+                    <p>Todas nuestras tarifas incluyen tasas aeroportuarias e impuestos. Los servicios adicionales varían según la categoría seleccionada.</p>
+                </div>
+                <div class="pregunta">
+                    <h4>¿Puedo hacer cambios en mi reserva?</h4>
+                    <p>Sí, dependiendo de la tarifa seleccionada. La tarifa Económica permite cambios con cargo adicional, mientras que la Ejecutiva incluye cambios sin costo.</p>
+                </div>
+                <div class="pregunta">
+                    <h4>¿Hay descuentos para niños?</h4>
+                    <p>Sí, ofrecemos descuentos del 25% para niños entre 2 y 11 años en todas nuestras tarifas.</p>
+                </div>
+                <div class="pregunta">
+                    <h4>¿Qué métodos de pago aceptan?</h4>
+                    <p>Aceptamos tarjetas de crédito, débito, transferencias bancarias y PayPal.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contacto">
+            <h2>¿Necesitas ayuda para elegir?</h2>
+            <p>Nuestros agentes de viaje están disponibles para ayudarte a encontrar el vuelo perfecto para tus necesidades.</p>
+            <p>Lunes a Viernes: 8:00 AM - 8:00 PM</p>
+            <p>Sábados: 9:00 AM - 5:00 PM</p>
+            <a href="tel:+1234567890" class="btn-contacto">Llámanos: +1 234 567 890</a>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkyTravel</h3>
+                    <p>Tu agencia de confianza para viajar por el mundo con las mejores tarifas y servicios.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Email: info@skytravel.com</p>
+                    <p>Teléfono: +1 234 567 890</p>
+                    <p>Dirección: Av. Viajes 123, Ciudad</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Destinos Populares</h3>
+                    <a href="#">Europa</a>
+                    <a href="#">América del Norte</a>
+                    <a href="#">Asia</a>
+                    <a href="#">América del Sur</a>
+                </div>
+            </div>
+            <div class="derechos">
+                <p>&copy; 2023 SkyTravel. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
